@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "market-sim-agents"
+version = "0.1.0"
+description = "A price-time priority matching engine (Python, with a Java twin checked for parity) and a multi-agent market simulation with hard pre-trade risk limits; an AI surveillance agent investigates spoofing, runaway algos and fat fingers, and kill switches need a named officer."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Manoj" }]
+keywords = [
+  "ai-agent", "llm", "claude", "matching-engine", "order-book", "market-simulation", "multi-agent",
+  "trade-surveillance", "spoofing", "risk-limits", "kill-switch", "fintech", "capital-markets", "maker-checker",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Java",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = ["pydantic>=2.6", "typer>=0.12", "rich>=13.7"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.16"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5"]
+
+[project.scripts]
+marketsim = "marketsim.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/manoj652/market-sim-agents"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/marketsim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008"]
